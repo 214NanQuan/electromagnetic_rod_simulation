@@ -17,37 +17,37 @@
 
 1\. \*\*几何绘图\*\*
 
-&#x20;  - 固定灰色直角导轨（长度180像素）；
+  - 固定灰色直角导轨（长度180像素）；
 
-&#x20;  - 可旋转红色折杆（长度255像素），初始一根水平向左、一根斜向左下，两根杆件固定45°夹角；
+  - 可旋转红色折杆（长度255像素），初始一根水平向左、一根斜向左下，两根杆件固定45°夹角；
 
-&#x20;  - 红色杆件以导轨右上角交点为旋转支点，逆时针0\~45°旋转。
+  - 红色杆件以导轨右上角交点为旋转支点，逆时针0\~45°旋转。
 
 2\. \*\*交互控制\*\*
 
-&#x20;  - 按住 `Z`：杆件持续逆时针旋转；
+  - 按住 `Z`：杆件持续逆时针旋转；
 
-&#x20;  - 松开 `Z`：立刻停止旋转；
+  - 松开 `Z`：立刻停止旋转；
 
-&#x20;  - 按下 `R`：一键重置所有状态（角度归零、清空烟花粒子）；
+  - 按下 `R`：一键重置所有状态（角度归零、清空烟花粒子）；
 
-&#x20;  - 旋转至45°自动锁死，无法继续转动。
+  - 旋转至45°自动锁死，无法继续转动。
 
 3\. \*\*实时数据可视化\*\*
 
-&#x20;  - 窗口左上角实时显示当前旋转角度；
+  - 窗口左上角实时显示当前旋转角度；
 
-&#x20;  - 实时计算并展示灰色导轨+红色杆件围成的闭合回路面积（单位：像素²）；
+  - 实时计算并展示灰色导轨+红色杆件围成的闭合回路面积（单位：像素²）；
 
 4\. \*\*动画反馈\*\*
 
-&#x20;  - 杆件旋转到45°终点时，在旋转支点生成彩色烟花粒子特效，粒子带重力自然下落消散；
+  - 杆件旋转到45°终点时，在旋转支点生成彩色烟花粒子特效，粒子带重力自然下落消散；
 
 5\. \*\*界面提示\*\*
 
-&#x20;  - 顶部操作文字提示；
+  - 顶部操作文字提示；
 
-&#x20;  - 到达终点时底部红色提示文字。
+  - 到达终点时底部红色提示文字。
 
 
 
@@ -83,7 +83,7 @@ conda install pygame
 
 \#### 步骤2：运行代码
 
-1\. 将代码保存为 `electro\_demo.py`；
+1\. 将代码保存为 `electro_demo.py`；
 
 2\. 终端切换到文件所在文件夹；
 
@@ -91,7 +91,7 @@ conda install pygame
 
 ```bash
 
-python electro\_demo.py
+python electro_demo.py
 
 ```
 
@@ -141,29 +141,29 @@ game\_run = True
 
 while game\_run:
 
-&#x20;   # ① 事件监听
+   # ① 事件监听
 
-&#x20;   for event in pygame.event.get():
+   for event in pygame.event.get():
 
-&#x20;       if event.type == pygame.QUIT:
+       if event.type == pygame.QUIT:
 
-&#x20;           game\_run = False
+           game\_run = False
 
-&#x20;   # ② 更新所有动态数据
+   # ② 更新所有动态数据
 
-&#x20;   # ③ 清空画布
+   # ③ 清空画布
 
-&#x20;   screen.fill(背景色)
+   screen.fill(背景色)
 
-&#x20;   # ④ 绘制所有图形、文字
+   # ④ 绘制所有图形、文字
 
-&#x20;   # ⑤ 刷新屏幕
+   # ⑤ 刷新屏幕
 
-&#x20;   pygame.display.update()
+   pygame.display.update()
 
-&#x20;   # 控制帧率
+   # 控制帧率
 
-&#x20;   clock.tick(60)
+   clock.tick(60)
 
 pygame.quit()
 
@@ -225,13 +225,13 @@ font\_info = pygame.font.Font(None, 20) # 创建字体，None=系统默认无衬
 
 def get\_point(center, length, rad):
 
-&#x20;   ox, oy = center
+   ox, oy = center
 
-&#x20;   px = ox + length \* math.cos(rad)
+   px = ox + length \* math.cos(rad)
 
-&#x20;   py = oy - length \* math.sin(rad)
+   py = oy - length \* math.sin(rad)
 
-&#x20;   return (px, py)
+   return (px, py)
 
 ```
 
@@ -249,33 +249,33 @@ def get\_point(center, length, rad):
 
 1\. \*\*直线\*\*：`pygame.draw.line(画布, 颜色, 起点坐标, 终点坐标, 线条粗细)`
 
-&#x20;  ```python
+  ```python
 
-&#x20;  pygame.draw.line(screen, GUIDE\_GRAY, origin, point\_A, 3)
+  pygame.draw.line(screen, GUIDE\_GRAY, origin, point\_A, 3)
 
-&#x20;  ```
+  ```
 
 2\. \*\*实心圆点\*\*：`pygame.draw.circle(画布, 颜色, 圆心, 半径)`
 
-&#x20;  ```python
+  ```python
 
-&#x20;  pygame.draw.circle(screen, WHITE, origin, 6)
+  pygame.draw.circle(screen, WHITE, origin, 6)
 
-&#x20;  ```
+  ```
 
 3\. \*\*文字绘制\*\*（两步：渲染文字 → 贴到画布）
 
-&#x20;  ```python
+  ```python
 
-&#x20;  # 1. 文字渲染：render(文字, 抗锯齿, 文字颜色)
+  # 1. 文字渲染：render(文字, 抗锯齿, 文字颜色)
 
-&#x20;  text = font\_info.render("提示文字", True, TEXT\_GREEN)
+  text = font\_info.render("提示文字", True, TEXT\_GREEN)
 
-&#x20;  # 2. 贴到画布：blit(文字对象, (x,y)左上角坐标)
+  # 2. 贴到画布：blit(文字对象, (x,y)左上角坐标)
 
-&#x20;  screen.blit(text, (10, 8))
+  screen.blit(text, (10, 8))
 
-&#x20;  ```
+  ```
 
 
 
@@ -289,17 +289,17 @@ def get\_point(center, length, rad):
 
 if event.type == pygame.KEYDOWN:
 
-&#x20;   if event.key == pygame.K\_z:
+   if event.key == pygame.K\_z:
 
-&#x20;       is\_spinning = True
+       is\_spinning = True
 
 \# 键盘松开瞬间触发
 
 if event.type == pygame.KEYUP:
 
-&#x20;   if event.key == pygame.K\_z:
+   if event.key == pygame.K\_z:
 
-&#x20;       is\_spinning = False
+       is\_spinning = False
 
 ```
 
@@ -311,7 +311,7 @@ keys = pygame.key.get\_pressed()
 
 if keys\[pygame.K\_z]:
 
-&#x20;   # 持续按住Z执行代码
+   # 持续按住Z执行代码
 
 ```
 
@@ -323,19 +323,19 @@ if keys\[pygame.K\_z]:
 
 def calc\_polygon\_area(points):
 
-&#x20;   area = 0
+   area = 0
 
-&#x20;   n = len(points)
+   n = len(points)
 
-&#x20;   for i in range(n):
+   for i in range(n):
 
-&#x20;       x1, y1 = points\[i]
+       x1, y1 = points\[i]
 
-&#x20;       x2, y2 = points\[(i+1)%n]
+       x2, y2 = points\[(i+1)%n]
 
-&#x20;       area += (x1 \* y2) - (x2 \* y1)
+       area += (x1 \* y2) - (x2 \* y1)
 
-&#x20;   return abs(area) / 2
+   return abs(area) / 2
 
 ```
 
@@ -367,23 +367,23 @@ def calc\_polygon\_area(points):
 
 1\. \*\*按键按了没反应\*\*
 
-&#x20;  原因：焦点在VSCode编辑器，窗口未激活；解决：鼠标点击黑色仿真窗口再按键。
+  原因：焦点在VSCode编辑器，窗口未激活；解决：鼠标点击黑色仿真窗口再按键。
 
 2\. \*\*运行代码窗口一闪消失\*\*
 
-&#x20;  解决：不要双击py文件运行，在VSCode终端/右上角运行按钮启动。
+  解决：不要双击py文件运行，在VSCode终端/右上角运行按钮启动。
 
 3\. \*\*字体报错 SysFont simhei 异常\*\*
 
-&#x20;  解决：全部替换为 `pygame.font.Font(None, 字号)` 内置默认字体，无需读取系统字体。
+  解决：全部替换为 `pygame.font.Font(None, 字号)` 内置默认字体，无需读取系统字体。
 
 4\. \*\*pip提示找不到pygame\*\*
 
-&#x20;  解决：右下角切换当前Python解释器，重新执行 `pip install pygame`。
+  解决：右下角切换当前Python解释器，重新执行 `pip install pygame`。
 
 5\. \*\*图形旋转方向和预期相反\*\*
 
-&#x20;  解决：修改角度加减符号 `now\_angle +=` / `now\_angle -=`；修改极坐标sin前正负号。
+  解决：修改角度加减符号 `now\_angle +=` / `now\_angle -=`；修改极坐标sin前正负号。
 
 
 
