@@ -1,5 +1,5 @@
 \## 项目介绍：电磁感应几何旋转可视化仿真
-!\[物理原题图](./images/question.jpg)
+<img width="1579" height="524" alt="cb8277fb8958a9e4e561fd1208188bf" src="https://github.com/user-attachments/assets/cabeb4b6-06d0-4068-b024-fc41cf531d7d" />
 
 \### 1. 项目背景
 
